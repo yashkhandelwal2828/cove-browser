@@ -202,7 +202,7 @@
             <details>
               <summary>Which Macs can run Cove?</summary>
               <p>
-                Version 0.2.22 is an early preview for Macs with Apple silicon and macOS 13 or later. We tested it on
+                Version 0.2.23 is an early preview for Macs with Apple silicon and macOS 13 or later. We tested it on
                 an M4 MacBook Air running macOS 26.1. It’s signed with Developer ID and notarized by Apple.
               </p>
               <button class="text-link" data-open="download">
@@ -231,13 +231,16 @@
             <details>
               <summary>What can an agent see and do?</summary>
               <p>
-                You pair a client that supports the Model Context Protocol (MCP). By default, it can read an
-                isolated copy of one page without your sign-in cookies. Choose
-                <strong>Ask before actions</strong> to review clicks and other supported actions. A shared existing
-                tab can expose its signed-in session.
+                You connect a client that supports the Model Context Protocol (MCP). It works in its own background
+                tabs, only on sites you approve. By default, those tabs use your existing sign-in, so the client can
+                see account content on those sites. It can also start signed out.
               </p>
               <p>
-                Only pair trusted clients. They can send page content to their providers. Cove includes no AI model
+                You choose whether Cove asks about every click and text entry or only risky steps, such as paying,
+                sending or deleting. Your other tabs stay out of reach unless you share them.
+              </p>
+              <p>
+                Only connect trusted clients. They can send page content to their providers. Cove includes no AI model
                 or subscription. The film uses a scripted local client and sample pages.
               </p>
             </details>
@@ -409,7 +412,7 @@ Cove for Apple silicon Macs.
       </button>
       <img width="58" height="58" src="assets/cove.svg" alt="" />
       <h2 id="download-title">Cove for Mac</h2>
-      <p>Preview 0.2.22 &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; macOS 13+ &nbsp;·&nbsp; 127 MB</p>
+      <p>Preview 0.2.23 &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; macOS 13+ &nbsp;·&nbsp; 127 MB</p>
       <div class="notice">
         <strong>Early preview</strong>
         <p>
