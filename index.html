@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#CDEBF6" />
+    <meta
+      name="description"
+      content="Meet Cove, a browser for Apple silicon Macs. Put tabs side by side, watch a video as you read and give agents their own space. Watch the 50-second demo."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' file:; font-src data:; script-src 'self' file:; img-src 'self' file: data:; media-src 'self' file: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Cove — A calmer way to browse</title>
+    <meta property="og:title" content="Cove — A calmer way to browse" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="See how a Mac browser keeps a guide, a map and a little help in one window."
+    />
+    <meta property="og:image" content="https://yashkhandelwal2828.github.io/cove-browser/assets/share.jpg" />
+    <link rel="icon" href="assets/cove.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/type.css" />
+    <link rel="stylesheet" href="cove.css" />
+    <script defer src="cove.js"></script>
+  </head>
+  <body id="top">
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M6 4.9c0-1.6 1.5-2.4 2.8-1.6l12 7.1a1.9 1.9 0 0 1 0 3.2l-12 7.1c-1.3.8-2.8 0-2.8-1.6Z"
+        />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.1" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="split" viewBox="0 0 24 24">
+        <rect x="2.4" y="3.5" width="19.2" height="17" rx="3.1" />
+        <path d="M12 3.5v17" />
+      </symbol>
+      <symbol id="pip" viewBox="0 0 24 24">
+        <path d="M9.5 19H5a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 5 3.5h13A2.5 2.5 0 0 1 20.5 6v3" />
+        <rect x="12.5" y="12" width="9.5" height="8.5" rx="1.8" />
+      </symbol>
+      <symbol id="control" viewBox="0 0 24 24">
+        <path
+          d="M5 3.5h14c1.3 0 2.4 1.1 2.4 2.4v9.2c0 1.3-1.1 2.4-2.4 2.4h-7l-5 3v-3H5a2.4 2.4 0 0 1-2.4-2.4V5.9c0-1.3 1.1-2.4 2.4-2.4Z"
+        />
+        <path d="m8.3 10.4 2.6 2.5 4.8-5" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="m14 10 6-6m-6 0h6v6M4 14v6h6m0-6-6 6" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="9" width="13" height="13" rx="3" />
+        <path d="M4.5 16A2.5 2.5 0 0 1 2 13.5v-9A2.5 2.5 0 0 1 4.5 2h9A2.5 2.5 0 0 1 16 4.5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="intro">
+      <div class="scene" aria-hidden="true">
+        <img src="assets/inlet.webp" fetchpriority="high" width="1536" height="1024" alt="" />
+      </div>
+      <header class="mast">
+        <a href="#top" class="wordmark" aria-label="Cove home"
+          ><img src="assets/cove.svg" width="37" height="37" alt="" />Cove</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#themes">Themes</a>
+          <button data-open="keys">Shortcuts</button>
+          <a href="#questions">FAQ</a>
+        </nav>
+        <div class="top-actions">
+          <button class="get" data-open="download">
+            Mac preview <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <button class="menu icon" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
+          </button>
+        </div>
+      </header>
+      <main id="main">
+        <div class="hero">
+          <h1>
+            A calmer way <span>to <em>browse.</em></span>
+          </h1>
+          <p>A Mac browser that puts tabs side by side and gives your agents a space of their own.</p>
+          <div class="actions">
+            <button class="pill ink" data-film="0">
+              <svg aria-hidden="true"><use href="#play" /></svg>Watch demo <span>0:50</span>
+            </button>
+            <a class="pill glass" href="#features"
+              >Explore features <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <noscript
+            ><p>
+              <a href="media/cove.mp4">Watch the film</a> or <a href="#questions">read about the preview</a>.
+              Enable JavaScript for interactive controls.
+            </p></noscript
+          >
+        </div>
+        <section class="features" id="features" aria-label="Explore Cove">
+          <div class="stage">
+            <button id="enlarge" aria-label="Enlarge split view screenshot" aria-haspopup="dialog">
+              <img
+                id="still"
+                src="assets/pair.webp"
+                width="2304"
+                height="1429"
+                alt="In Cove, a guide to the Isle of Skye sits beside a route map. Pinned tabs and the Island trip workspace stay on the left."
+                fetchpriority="high"
+              />
+              <img
+                class="player"
+                hidden
+                src="assets/player.webp"
+                loading="lazy"
+                alt="The route video floats over the guide."
+              />
+              <span class="expand"
+                ><svg aria-hidden="true"><use href="#expand" /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="feature-options" role="group" aria-label="Choose a feature">
+            <button data-feature="pair" aria-pressed="true">
+              <svg aria-hidden="true"><use href="#split" /></svg>Split view
+            </button>
+            <button data-feature="found" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#search" /></svg>Tab search
+            </button>
+            <button data-feature="reading" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#pip" /></svg>Picture in Picture
+            </button>
+            <button data-feature="approval" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#control" /></svg>Agents
+            </button>
+          </div>
+          <div class="feature-copy" aria-live="polite" aria-atomic="true">
+            <h2>Two pages, one window.</h2>
+            <p>Read the guide next to the map. Drag the divider for more room, swap sides or stack the pages.</p>
+            <div class="inline-actions">
+              <button class="text-link" data-film="10">
+                <svg aria-hidden="true"><use href="#play" /></svg><span>See split view</span>
+              </button>
+              <button class="combo" data-open="keys" aria-label="⇧⌘S, split view shortcut. Open shortcut guide.">
+                <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="theme-section" id="themes" data-tone="glacier" aria-labelledby="theme-title">
+          <div class="theme-layout">
+            <div class="theme-copy">
+              <h2 id="theme-title">Set the <em>mood.</em></h2>
+              <p>
+                Ten themes, from morning light to midnight. Pick a favorite, change the accent or let Cove follow
+                your Mac.
+              </p>
+              <div class="colors" role="group" aria-label="Preview a theme">
+                <button data-theme="glacier" aria-pressed="true" aria-label="Glacier"></button>
+                <button data-theme="sage" aria-pressed="false" aria-label="Sage"></button>
+                <button data-theme="dune" aria-pressed="false" aria-label="Dune"></button>
+                <button data-theme="dusk" aria-pressed="false" aria-label="Dusk"></button>
+                <button data-theme="bloom" aria-pressed="false" aria-label="Bloom"></button>
+                <button data-theme="midnight" aria-pressed="false" aria-label="Midnight"></button>
+                <button data-theme="fjord" aria-pressed="false" aria-label="Fjord"></button>
+                <button data-theme="ember" aria-pressed="false" aria-label="Ember"></button>
+                <button data-theme="plum" aria-pressed="false" aria-label="Plum"></button>
+                <button data-theme="graphite" aria-pressed="false" aria-label="Graphite"></button>
+              </div>
+              <div class="tone" aria-live="polite">Glacier</div>
+            </div>
+            <div class="theme-shot">
+              <img
+                id="home"
+                src="assets/themes/glacier.webp"
+                alt="Cove Home in the Glacier theme."
+                width="1700"
+                height="1054"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
+        <section class="questions" id="questions" aria-labelledby="faq">
+          <h2 id="faq">Good to <em>know.</em></h2>
+          <div class="answers">
+            <details>
+              <summary>Which Macs can run Cove?</summary>
+              <p>
+                Version 0.2.21 is an early preview for Macs with Apple silicon and macOS 13 or later. We tested it on
+                an M4 MacBook Air running macOS 26.1. It’s signed with Developer ID and notarized by Apple.
+              </p>
+              <button class="text-link" data-open="download">
+                View Mac preview <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </details>
+            <details>
+              <summary>Do I need an account?</summary>
+              <p>
+                No. Browse, organize tabs and customize Cove without signing in. Each regular profile has its own
+                site data. Workspaces within a profile share that data.
+              </p>
+            </details>
+            <details>
+              <summary>What stays on my Mac?</summary>
+              <p>
+                Cove saves your regular history, bookmarks and sessions locally. Local history and bookmarks are
+                readable from your Mac account. Private sessions use memory, though downloaded files can remain.
+                Sites and search engines still receive the requests you send them.
+              </p>
+              <p>
+                There’s no built-in analytics service. To sync, you can review selected bookmarks, favorites and
+                workspace links and exchange encrypted files in a folder you choose.
+              </p>
+            </details>
+            <details>
+              <summary>What can an agent see and do?</summary>
+              <p>
+                You pair a client that supports the Model Context Protocol (MCP). By default, it can read an
+                isolated copy of one page without your sign-in cookies. Choose
+                <strong>Ask before actions</strong> to review clicks and other supported actions. A shared existing
+                tab can expose its signed-in session.
+              </p>
+              <p>
+                Only pair trusted clients. They can send page content to their providers. Cove includes no AI model
+                or subscription. The film uses a scripted local client and sample pages.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use extensions and edit PDFs?</summary>
+              <p>
+                Cove includes six extensions and can load compatible unpacked Manifest V3 packages in separate
+                sessions. Check permissions before installing. Some Chrome extensions and store features aren’t
+                supported.
+              </p>
+              <p>
+                Press <kbd>⌘</kbd> <kbd>O</kbd> to open a PDF. Add notes, draw a signature, fill supported fields
+                and arrange pages, then save a new copy.
+              </p>
+            </details>
+            <details>
+              <summary>Can I change the keyboard shortcuts?</summary>
+              <p>
+                Yes. Open the shortcut editor in Cove with <kbd>⌘</kbd> <kbd>/</kbd>. You can change a binding or
+                restore the defaults.
+              </p>
+              <button class="text-link" data-open="keys">
+                Browse all shortcuts <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <div class="footer-wrap">
+        <a href="#top" class="wordmark" aria-label="Cove home"
+          ><img src="assets/cove.svg" width="32" height="32" alt="" />Cove</a
+        >
+        <div>
+          <button data-film="0">Watch demo</button><button data-open="download">Mac preview</button
+          ><button data-open="credits">Credits</button>
+        </div>
+        <a class="back" href="#top"
+          >Back to top <svg aria-hidden="true"><use href="#up" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="film" aria-labelledby="film-title">
+      <div class="film-head">
+        <h2 id="film-title">A day with Cove</h2>
+        <div>
+          <button
+            class="icon"
+            id="captions"
+            aria-label="CC, English captions"
+            aria-pressed="false"
+            title="English captions"
+            hidden
+          >
+            <span aria-hidden="true">CC</span>
+          </button>
+          <button class="icon" id="pop" aria-label="Picture in Picture" title="Picture in Picture" hidden>
+            <svg aria-hidden="true"><use href="#pip" /></svg>
+          </button>
+          <a
+            class="icon"
+            href="media/cove.mp4"
+            download="Cove-demo.mp4"
+            aria-label="Save demo video"
+            title="Save demo video"
+            ><svg aria-hidden="true"><use href="#down" /></svg
+          ></a>
+          <button class="icon" data-close aria-label="Close film" autofocus>
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+      </div>
+      <video
+        controls
+        preload="none"
+        playsinline
+        aria-label="A day with Cove, 50-second product demo"
+        aria-describedby="transcript"
+      >
+        <source src="media/cove.mp4" type="video/mp4" />
+        <source src="media/cove.webm" type="video/webm" />
+        <p><a href="media/cove.mp4">Download MP4 video</a></p>
+      </video>
+      <p id="playback" role="status" hidden></p>
+      <!-- prettier-ignore -->
+      <script type="text/vtt" id="caption-data">WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+[Light instrumental music]
+Cove. A calmer way to browse.
+
+00:00:04.020 --> 00:00:08.880
+Press Command K and type “@tabs skye”
+to find the open travel guide.
+
+00:00:09.360 --> 00:00:12.730
+Open split view and choose
+the West coast route.
+
+00:00:12.830 --> 00:00:15.900
+Compare the guide and map.
+Click the arrows to swap sides.
+
+00:00:16.000 --> 00:00:18.860
+Play the route preview.
+Choose Picture in Picture.
+
+00:00:18.960 --> 00:00:23.800
+The video keeps playing
+while you read another tab.
+
+00:00:24.050 --> 00:00:28.550
+Give a local MCP client an isolated copy.
+Choose “Ask before actions.”
+
+00:00:29.030 --> 00:00:32.360
+The paired client asks for approval
+to open Ferry times.
+
+00:00:32.620 --> 00:00:37.150
+The last boat leaves at 18:40.
+Inspect the result beside the guide.
+
+00:00:37.550 --> 00:00:40.710
+Open Settings with Command and comma.
+Choose Midnight.
+
+00:00:40.800 --> 00:00:45.530
+Ten themes take Cove
+from daylight to dusk.
+
+00:00:46.200 --> 00:00:49.950
+Cove for Apple silicon Macs.
+[Music fades]
+</script>
+      <div class="chapters" role="group" aria-label="Jump to chapter">
+        <button data-jump="0" aria-current="true">Intro</button>
+        <button data-jump="4">Search</button>
+        <button data-jump="10">Split view</button>
+        <button data-jump="16">PiP</button>
+        <button data-jump="24">Agents</button>
+        <button data-jump="37.5">Themes</button>
+      </div>
+      <details class="transcript" id="transcript">
+        <summary>Film description</summary>
+        <p>
+          An instrumental track plays throughout. There’s no dialogue. The browser is real. The trip, map and times
+          are fictional.
+        </p>
+        <ol>
+          <li>In Cove on Mac, press Command K and type “@tabs skye” to open a guide to the Isle of Skye.</li>
+          <li>Choose the West coast route tab in split view. The guide and map appear side by side.</li>
+          <li>
+            Play the route preview and choose Picture in Picture. The route keeps moving in a floating player over
+            the guide.
+          </li>
+          <li>
+            Give a local MCP client an isolated copy. After pairing off camera, approve a request to click Ferry
+            times. The client reports that the last boat leaves at 18:40. The guide stays open.
+          </li>
+          <li>Pick a theme in Settings. Watch the same coastline change from light to dark.</li>
+        </ol>
+      </details>
+    </dialog>
+    <dialog class="box" id="download" aria-labelledby="download-title">
+      <button class="icon" data-close aria-label="Close preview details" autofocus>
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <img width="58" height="58" src="assets/cove.svg" alt="" />
+      <h2 id="download-title">Cove for Mac</h2>
+      <p>Preview 0.2.21 &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; macOS 13+ &nbsp;·&nbsp; 127 MB</p>
+      <div class="notice">
+        <strong>Early preview</strong>
+        <p>
+          Signed with Developer ID and notarized by Apple. No account needed. Unzip it, then move Cove to your
+          Applications folder.
+        </p>
+      </div>
+      <a
+        class="pill ink"
+        href="https://github.com/yashkhandelwal2828/cove-browser/releases/latest/download/Cove-Mac-arm64.zip"
+        >Download for Mac</a
+      >
+    </dialog>
+    <dialog id="zoom" aria-labelledby="zoom-title">
+      <div class="film-head">
+        <h2 id="zoom-title">Split view</h2>
+        <div>
+          <button
+            class="icon"
+            id="actual"
+            aria-label="Show full size"
+            aria-pressed="false"
+            title="Toggle actual size"
+          >
+            <svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+          <button class="icon" data-close aria-label="Close screenshot" autofocus>
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="zoom-pane" tabindex="0" role="region" aria-label="Product screenshot">
+        <div>
+          <img id="detail" alt="" /><img
+            class="player"
+            hidden
+            alt="Floating route video"
+            src="assets/player.webp"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </dialog>
+    <dialog id="keys" class="box" aria-labelledby="keys-title">
+      <button class="icon" data-close aria-label="Close shortcuts">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="keys-title">Mac shortcuts</h2>
+      <p>Defaults in Cove. Press <kbd>⌘</kbd> <kbd>/</kbd> in the app to edit.</p>
+      <label class="filter"
+        ><svg aria-hidden="true"><use href="#search" /></svg
+        ><input
+          aria-label="Find shortcut"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Find a shortcut"
+          autofocus
+      /></label>
+      <div class="key-list" tabindex="0" role="region" aria-label="Keyboard shortcut list"><ul></ul></div>
+      <p role="status" id="matches"></p>
+    </dialog>
+    <dialog id="credits" class="box" aria-labelledby="credits-title">
+      <button class="icon" data-close aria-label="Close credits" autofocus>
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="credits-title">Made for Cove</h2>
+      <p>
+        Recorded on Mac in a clean Cove profile. The travel sites and map are original demo material. A scripted
+        MCP client handles the ferry task. The film pairs real window recordings with editorial zooms, pointer cues
+        and titles.
+      </p>
+      <p>
+        Coastal art and lighthouse image created with OpenAI ImageGen. Original instrumental created with Sound.
+      </p>
+      <p>
+        Type set in <a href="fonts/dm-sans-LICENSE.txt">DM Sans</a> and
+        <a href="fonts/instrument-serif-LICENSE.txt">Instrument Serif</a>, distributed under the SIL Open Font
+        License.
+      </p>
+    </dialog>
+  </body>
+</html>
